@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Global War — Confederation vs Resistance</title><meta name="theme-color" content="#10151a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪖</text></svg>">
+<style>
+:root{--ui:#111a22;--ui2:#1b2a36;--ac:#4aa3ff;--red:#ff4d3a;--tx:#dbe7f0;--u:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;background:#0b0f13;color:var(--tx);font:600 12px/1.2 system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;background:#1d2a1a}
+#top{position:fixed;top:0;left:0;right:0;display:flex;gap:6px;align-items:center;padding:calc(4px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 4px calc(8px + env(safe-area-inset-left));background:linear-gradient(#0b1218ee,#0b121800);pointer-events:none;z-index:5}
+#top .p{background:#0d141bcc;border:1px solid #2b3d4c;border-radius:6px;padding:4px 8px;white-space:nowrap}
+#top .g{color:#ffd24a}#top .w{color:#ff7a66}
+#top button{pointer-events:auto;margin-left:auto}
+button{font:inherit;color:var(--tx);background:var(--ui2);border:1px solid #365063;border-radius:6px;padding:6px 9px;cursor:pointer}
+button:active{background:#27455a}button.on{background:#1d5a94;border-color:#6bb7ff}
+#bot{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;align-items:stretch;padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));background:linear-gradient(#0b121800,#0b1218f2 22%);z-index:5}
+#mini{width:168px;border:2px solid #365063;border-radius:6px;background:#000;align-self:flex-end;flex:none}
+#cmd{display:grid;grid-template-columns:repeat(4,44px);gap:4px;align-content:end;flex:none}
+#cmd button{padding:6px 0;font-size:11px;text-align:center}
+#dockwrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;justify-content:flex-end}
+#tabs{display:flex;gap:4px;align-items:center}#tabs span{margin-left:auto;color:#9fb3c2}
+#dock{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}#dock::-webkit-scrollbar{display:none}
+.card{flex:none;width:76px;background:var(--ui);border:1px solid #365063;border-radius:7px;padding:3px;text-align:center;position:relative;touch-action:pan-x}
+.card img{width:100%;height:44px;object-fit:contain;display:block;pointer-events:none}
+.card b{display:block;font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card i{font-style:normal;color:#ffd24a;font-size:10px}.card.off{opacity:.42}.card.bad i{color:var(--red)}
+.card .n{position:absolute;top:2px;right:3px;background:#1d5a94;border-radius:8px;padding:0 5px;font-size:10px}
+.card .bar{position:absolute;left:3px;right:3px;bottom:3px;height:4px;background:#000a;border-radius:2px;overflow:hidden}.card .bar u{display:block;height:100%;background:#52e07a}
+#q{display:flex;gap:3px;height:0;overflow:hidden}#q.has{height:30px}#q .qi{width:30px;height:30px;background:var(--ui);border:1px solid #365063;border-radius:5px;position:relative;touch-action:pan-x}#q img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#q .bar{position:absolute;left:1px;right:1px;bottom:1px;height:3px;background:#000a}#q .bar u{display:block;height:100%;background:#52e07a}
+#toast{position:fixed;left:50%;top:calc(44px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;flex-direction:column;gap:3px;align-items:center;pointer-events:none;z-index:6}
+#toast div{background:#0d141bdd;border:1px solid #365063;border-radius:6px;padding:4px 10px;transition:opacity .6s}#toast .w{border-color:var(--red);color:#ff9a8c}#toast .g{border-color:#52e07a;color:#9af0b4}
+#warn{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));transform:translateX(-50%);background:#a01808e8;border:2px solid #ff7a66;border-radius:8px;padding:6px 14px;font-size:14px;letter-spacing:.5px;display:none;z-index:6;pointer-events:none;animation:bl .7s infinite alternate}
+@keyframes bl{to{background:#5a0e05e8}}
+#gb{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;gap:10px;z-index:7}
+#gb button{font-size:20px;padding:10px 22px}
+#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#05090dd9;z-index:20;padding:12px;overflow:auto}
+#ov .box{background:#0e171f;border:1px solid #365063;border-radius:12px;padding:18px 22px;max-width:560px;width:100%;text-align:center}
+#ov h1{margin:0 0 4px;font-size:26px;letter-spacing:1px}#ov h2{margin:12px 0 6px;font-size:13px;color:#9fb3c2;text-transform:uppercase}
+#ov .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}#ov button.big{font-size:16px;padding:10px 20px}
+#ov p{color:#b5c6d3;margin:6px 0;text-align:left;font-weight:500;line-height:1.35}#ov .sub{color:#8ea2b1;text-align:center}
+#ld{color:#9fb3c2;margin-top:8px}
+@media (max-height:420px){#mini{width:128px}.card{width:64px}.card img{height:36px}#cmd{grid-template-columns:repeat(4,38px)}#gb{bottom:calc(128px + env(safe-area-inset-bottom))}}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="top"><div class="p g" id="cr">$0</div><div class="p" id="pw">⚡</div><div class="p" id="pop">👥</div><div class="p" id="ms">🚀</div><button id="mnu">☰</button></div>
+<div id="toast"></div><div id="warn"></div>
+<div id="bot">
+ <canvas id="mini" width="200" height="164"></canvas>
+ <div id="cmd">
+  <button id="bStop">■ Stop</button><button id="bStance">🛡 Guard</button><button id="bAm">⚔ A-Move</button><button id="bBox">▭ Box</button>
+  <button id="bAll">All</button><button class="grp" data-g="0">1</button><button class="grp" data-g="1">2</button><button class="grp" data-g="2">3</button>
+ </div>
+ <div id="dockwrap"><div id="q"></div><div id="tabs"><button id="tBuild" class="on">Build</button><button id="tSel">Selected</button><span id="hint"></span></div><div id="dock"></div></div>
+</div>
+<div id="gb"><button id="gOk" class="on">✓ Place</button><button id="gNo">✕</button></div>
+<div id="ov"><div class="box" id="ovb"><h1>GLOBAL WAR</h1><div class="sub">Confederation vs Resistance</div><div id="ld">Loading art…</div></div></div>
+<script src="js/sim.js"></script><script src="js/ui.js"></script>
+</body></html>
