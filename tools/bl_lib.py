@@ -1,10 +1,12 @@
 # Blender helper library: scene, materials, primitives, sprite rendering
 import bpy, bmesh, math, os, sys
 from mathutils import Vector
+MATS={}
 PX=48            # pixels per Blender unit (1 tile)
 ELEV=55          # camera elevation in degrees
 TZ=0.5           # camera target height
 def reset():
+    MATS.clear()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s=bpy.context.scene
     s.render.engine='CYCLES'; s.cycles.device='CPU'
@@ -18,7 +20,6 @@ def reset():
     s.render.image_settings.file_format='PNG'; s.render.image_settings.color_mode='RGBA'
     s.render.threads=1
     return s
-MATS={}
 def mat(name,col,metal=0.0,rough=0.6,emit=None):
     if name in MATS: return MATS[name]
     m=bpy.data.materials.new(name); m.use_nodes=True
@@ -47,7 +48,7 @@ def _tracks_tex(m):
     w.wave_type='BANDS'; w.bands_direction='X'; w.inputs['Scale'].default_value=22; w.inputs['Distortion'].default_value=.4
     nt.links.new(tc.outputs['Object'],w.inputs['Vector']); bp=nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.9; bp.inputs['Distance'].default_value=.03
     nt.links.new(w.outputs['Fac'],bp.inputs['Height']); nt.links.new(bp.outputs['Normal'],b.inputs['Normal'])
-def std_mats():
+def std_mats(tex=True):
     mat('TEAM',(.5,.5,.5),0.1,.5)      # recoloured per team
     mat('BODY',(.5,.5,.5),0.2,.55)     # recoloured per faction
     mat('DARK',(.06,.065,.07),0.3,.7)
@@ -66,6 +67,10 @@ def std_mats():
     mat('LAMP',(.3,.6,1),0,.5,emit=(.3,.6,1,3))
     mat('WARN',(.8,.65,.1),0.0,.6)
     mat('FLAG',(.8,.1,.1),0,.8)
+    if not tex:
+        for n in('TEAM','BODY'): MATS[n].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(1,1,1,1)
+        for n,c,m,r,e in(('WHITE',(.85,.86,.88),0,.5,None),('RED',(.7,.05,.04),0,.6,None),('MED',(.1,.8,.3),0,.4,(.1,.9,.3,2.5)),('LAMPR',(1,.2,.1),0,.4,(1,.2,.1,3)),('BLUEGLOW',(.3,.6,1),0,.3,(.3,.6,1,5))): mat(n,c,m,r,emit=e)
+        return
     for n,lo,hi,sc,bp,rv in(('BODY',.7,1.15,14,.25,.25),('DARK',.7,1.3,20,.2,.2),('STEEL',.75,1.15,25,.1,.2),('CONC',.6,1.2,10,.5,.1),('SAND',.7,1.2,18,.6,0),('ROCK',.6,1.3,6,.9,0),('ROCK2',.65,1.25,7,.9,0),('LEAF',.6,1.4,22,.3,0),('LEAF2',.6,1.4,22,.3,0),('BARK',.6,1.3,30,.8,0),('TEAM',.8,1.1,16,.15,.15)):
         _tex(MATS[n],lo,hi,sc,bp,rough_var=rv)
     _tracks_tex(MATS['RUBBER'])

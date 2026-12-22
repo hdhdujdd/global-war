@@ -1,5 +1,1 @@
-{
-  "name": "global-war",
-  "compatibility_date": "2025-06-01",
-  "assets": { "directory": "./public" }
-}
+{ "name": "global-war-3d", "compatibility_date": "2025-06-01", "assets": { "directory": "./public" } }

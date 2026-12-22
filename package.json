@@ -1,1 +1,1 @@
-{ "name": "global-war", "private": true, "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "test:sim": "node tools/simtest.js normal 900" }, "devDependencies": { "wrangler": "^4" } }
+{ "name": "global-war-3d", "private": true, "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "test:sim": "node tools/simtest3.js normal 900 god" }, "devDependencies": { "wrangler": "^4" } }
