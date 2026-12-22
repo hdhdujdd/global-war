@@ -1,54 +1,173 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
-<title>Global War 3D — Three Kingdoms</title><meta name="theme-color" content="#0b1218"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪖</text></svg>">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Global War — 2D</title>
 <style>
-:root{--bg:#0b1218;--ui:#101b25;--ui2:#1a2b39;--ln:#35566e;--ac:#4aa3ff;--red:#ff4d3a;--gold:#ffd24a;--tx:#e2edf5;--b:48px;--card:66px}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:none}
-html,body{margin:0;height:100%;background:#05080b;color:var(--tx);font:600 13px/1.2 system-ui,Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}
-canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block}canvas#ov{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-button{font:inherit;color:var(--tx);background:var(--ui2);border:1px solid var(--ln);border-radius:10px;padding:0 10px;min-height:40px;cursor:pointer}button:active{background:#27455a;transform:scale(.97)}button.on{background:#1d5a94;border-color:#7cc0ff}button:disabled{opacity:.4}
-#top{position:fixed;top:0;left:0;right:0;display:flex;gap:5px;align-items:center;padding:calc(5px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 4px calc(8px + env(safe-area-inset-left));z-index:5;pointer-events:none}
-#top .p{background:#0b1218d0;border:1px solid var(--ln);border-radius:8px;padding:6px 9px;white-space:nowrap;font-size:13px}#top .g{color:var(--gold)}#top .w{color:#ff8a78;border-color:var(--red)}
-#top button{pointer-events:auto;min-height:36px;padding:0 11px}#top .sp{flex:1}
-#side{position:fixed;right:calc(8px + env(safe-area-inset-right));top:calc(52px + env(safe-area-inset-top));display:grid;grid-template-columns:repeat(2,var(--b));gap:6px;z-index:5}
-#side button{width:var(--b);height:var(--b);min-height:var(--b);padding:0;border-radius:50%;font-size:11px;line-height:1.05;background:#0e1a24e8}
-#side .grp{display:contents}#side .grp button{border-radius:14px;font-size:15px}
-#bot{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:flex-end;padding:0 calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));z-index:5;pointer-events:none}
-#bot>*{pointer-events:auto}
-#mini{width:150px;height:150px;border:2px solid var(--ln);border-radius:10px;background:#000;flex:none}
-#dockwrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;background:#0b1218dd;border:1px solid var(--ln);border-radius:12px;padding:5px}
-#tabs{display:flex;gap:5px;align-items:center}#tabs button{min-height:34px;padding:0 12px}#tabs .hint{margin-left:auto;color:#9fb3c2;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
-#dock{display:flex;gap:6px;overflow-x:auto;padding:1px;scrollbar-width:none;touch-action:pan-x}#dock::-webkit-scrollbar{display:none}#dockwrap.min #dock,#dockwrap.min #q{display:none}
-.card{flex:none;width:var(--card);background:var(--ui);border:1px solid var(--ln);border-radius:9px;padding:3px;text-align:center;position:relative;touch-action:pan-x}
-.card img{width:100%;height:46px;object-fit:contain;display:block;pointer-events:none}.card b{display:block;font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card i{font-style:normal;color:var(--gold);font-size:11px}.card.off{opacity:.4}.card.bad i{color:var(--red)}.card.rdy{border-color:#52e07a}
-.card .n{position:absolute;top:2px;right:3px;background:#1d5a94;border-radius:9px;padding:0 6px;font-size:11px}.card .bar{position:absolute;left:3px;right:3px;bottom:3px;height:4px;background:#000a;border-radius:2px;overflow:hidden}.card .bar u{display:block;height:100%;background:#52e07a}
-#q{display:flex;gap:4px;height:0;overflow:hidden;touch-action:pan-x}#q.has{height:34px}#q .qi{flex:none;width:34px;height:34px;background:var(--ui);border:1px solid var(--ln);border-radius:6px;position:relative}#q img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-#q .bar{position:absolute;left:1px;right:1px;bottom:1px;height:3px;background:#000a}#q .bar u{display:block;height:100%;background:#52e07a}
-#toast{position:fixed;left:50%;top:calc(50px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;flex-direction:column;gap:4px;align-items:center;pointer-events:none;z-index:6;max-width:80vw}
-#toast div{background:#0b1218e6;border:1px solid var(--ln);border-radius:8px;padding:5px 12px;transition:opacity .6s;text-align:center}#toast .w{border-color:var(--red);color:#ff9a8c}#toast .g{border-color:#52e07a;color:#9af0b4}
-#warn{position:fixed;left:50%;top:calc(92px + env(safe-area-inset-top));transform:translateX(-50%);background:#a01808ee;border:2px solid #ff7a66;border-radius:10px;padding:7px 16px;font-size:15px;display:none;z-index:6;pointer-events:none;animation:bl .6s infinite alternate;text-align:center}
-@keyframes bl{to{background:#4c0c04ee}}
-#gb{position:fixed;left:50%;bottom:calc(165px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;gap:12px;z-index:7}#gb button{font-size:22px;min-width:110px;min-height:56px}
-#flash{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;background:radial-gradient(circle,transparent 40%,var(--fc,#ff8a30) 140%);transition:opacity .5s}
-#ovm{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(#0a1520ee,#030609f5);z-index:20;padding:10px;overflow:auto}
-#ovm .box{background:#0e171fee;border:1px solid var(--ln);border-radius:14px;padding:16px 20px;max-width:620px;width:100%;text-align:center}
-#ovm h1{margin:0;font-size:28px;letter-spacing:2px}#ovm h2{margin:10px 0 5px;font-size:12px;color:#9fb3c2;text-transform:uppercase;letter-spacing:1px}
-#ovm .row{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:5px 0}#ovm button.big{font-size:17px;min-height:50px;padding:0 24px}#ovm p{color:#b5c6d3;margin:6px 0;text-align:left;font-weight:500;line-height:1.4;font-size:12.5px}#ovm .sub{color:#8ea2b1;text-align:center}
-#bar{height:6px;background:#1a2b39;border-radius:3px;margin-top:10px;overflow:hidden}#bar u{display:block;height:100%;width:0;background:#4aa3ff;transition:width .2s}
-#rot{position:fixed;inset:0;background:#05080bf2;z-index:30;display:none;align-items:center;justify-content:center;text-align:center;font-size:18px;padding:30px}
-@media (orientation:portrait){#rot{display:flex}}
-@media (max-height:460px){:root{--b:42px;--card:58px}#side button{font-size:10px}.card b{font-size:9.5px}.card i{font-size:10px}#mini{width:112px;height:112px}.card img{height:32px}#tabs button{min-height:30px;padding:0 9px}#top .p{padding:4px 7px;font-size:12px}#gb{bottom:calc(128px + env(safe-area-inset-bottom))}#side{top:calc(46px + env(safe-area-inset-top))}}
+html,body{margin:0;height:100%;background:#05080b;overflow:hidden;font:600 12px system-ui,Roboto,sans-serif;color:#dfe9f2;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 10px 10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;background:linear-gradient(#05080bcc,#0000)}
+#hud span{background:#0b1218d9;border-radius:8px;padding:4px 8px}
+#msg{position:fixed;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translateX(-50%);background:#0b1218e6;border-radius:8px;padding:5px 10px;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap}
+#panel{position:fixed;left:0;right:0;bottom:0;height:150px;background:#0b1218f2;border-top:1px solid #1d2a36;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:6px}
+#ptitle{font-size:13px;display:flex;justify-content:space-between;align-items:center}
+#ptitle b{color:#fff}
+#cards{display:flex;gap:8px;overflow-x:auto;touch-action:pan-x;padding-bottom:2px}
+#cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 auto;min-width:96px;background:#152230;border:1px solid #2a3c4e;border-radius:10px;padding:6px 8px;text-align:left;color:#e8f1f8;font:600 12px system-ui;touch-action:manipulation}
+.card i{display:block;font-style:normal;color:#9fb3c2;font-size:11px;margin-top:2px}
+.card.off{opacity:.4}
+.card.on{border-color:#52e07a}
+.card.q{position:relative}
+.card .n{position:absolute;right:6px;top:4px;background:#52e07a;color:#05080b;border-radius:8px;padding:0 5px;font-size:11px}
+#pq{height:4px;background:#000;border-radius:2px;overflow:hidden}
+#pq div{height:100%;background:#52e07a;width:0}
 </style></head><body>
-<canvas id="cv"></canvas><canvas id="ov"></canvas><div id="flash"></div>
-<div id="top"><div class="p g" id="cr">$0</div><div class="p" id="pw">⚡</div><div class="p" id="pop">👥</div><div class="p" id="ms">🚀</div><div class="sp"></div><button id="fs">⛶</button><button id="snd">🔊</button><button id="mnu">☰</button></div>
-<div id="side"><button id="bStop">■<br>Stop</button><button id="bStance">🛡<br>Guard</button><button id="bAm">⚔<br>A‑Move</button><button id="bBox">▭<br>Box</button><button id="bAll">★<br>All</button><div class="grp"><button class="grp1" data-g="0">1</button><button class="grp1" data-g="1">2</button><button class="grp1" data-g="2">3</button></div></div>
-<div id="toast"></div><div id="warn"></div>
-<div id="bot"><canvas id="mini" width="300" height="300"></canvas>
- <div id="dockwrap"><div id="q"></div><div id="tabs"><button id="tBuild" class="on">🏗 Build</button><button id="tSel">Selected</button><button id="tBoost">⚡ Boost</button><span class="hint" id="hint"></span><button id="tMin" style="margin-left:6px">▾</button></div><div id="dock"></div></div></div>
-<div id="gb"><button id="gOk" class="on">✓ Place</button><button id="gNo">✕</button></div>
-<div id="rot">📱↻<br><br>Rotate your phone to landscape<br><small style="color:#8ea2b1">(tap ⛶ for fullscreen)</small></div>
-<div id="ovm"><div class="box" id="ovb"><h1>GLOBAL WAR</h1><div class="sub">Three Kingdoms</div><div id="bar"><u></u></div><div class="sub" id="ld" style="margin-top:8px">Loading terrain and models…</div></div></div>
-<script src="js/sim3.js"></script><script type="module" src="js/main.js"></script></body></html>
+<canvas id="cv"></canvas><div id="hud"></div><div id="msg"></div>
+<div id="panel"><div id="ptitle"></div><div id="pq"><div></div></div><div id="cards"></div></div>
+<script src="js/sim3.js"></script>
+<script type="module">
+import {Renderer2D} from './js/render2d.js';
+const TEAMS=['Confederation','Resistance','Dominion','Northern Clans','Eastern Dynasty'];
+const TEAMC=['#2f7bff','#ff3b2a','#ffc21a','#22c55e','#b15cff'];
+const NAME={hq:'Headquarters',cpost:'Command Post',gen:'Generator',barracks:'Infantry Centre',lfac:'Light Factory',hfac:'Heavy Factory',afac:'Artillery Works',tech:'Tech Centre',lab:'Laboratory',mgb:'MG Bunker',atb:'AT Bunker',rkt:'Rocket Battery'};
+const cv=document.getElementById('cv'), hud=document.getElementById('hud'), msgEl=document.getElementById('msg');
+const panel=document.getElementById('panel'), ptitle=document.getElementById('ptitle'), cards=document.getElementById('cards'), pq=document.querySelector('#pq div');
+const R=new Renderer2D(cv); const dpr=Math.min(2,devicePixelRatio||1);
+function size(){ R.resize(innerWidth,innerHeight,dpr); R.fit(); }
+addEventListener('resize',size); size();
+const map=await (await fetch('assets/map2d.json')).json();
+const g=GW.newGame(map,'normal',{fxOn:false});
+R.buildMap(map);
+const hq=g.blds.find(b=>b.team===0&&b.key==='hq'); R.cam.cx=hq.x; R.cam.cy=hq.y;
+if(new URLSearchParams(location.search).has('reveal')){ R.cam.cx=60; R.cam.cy=60; R.cam.ts=6; }
+
+const ui={sel:[],selB:null,place:null,hover:null,placeOk:false,marks:[],showBuild:false};
+let msgT=0;
+function say(t){ msgEl.textContent=t; msgEl.style.opacity=1; msgT=performance.now(); }
+
+// ---- helpers over the simulation (read-only unless noted) ----
+const alive=u=>u&&u.hp>0;
+const visibleEnemy=e=>e.team===0||GW.canSee(g,e);
+function ownUnitAt(wx,wy){ let best=null,bd=1e9; for(const u of g.units){ if(u.team!==0||u.hp<=0)continue; const d=Math.hypot(u.x-wx,u.y-wy); if(d<Math.max(.9,u.d.r+.6)&&d<bd){bd=d;best=u;} } return best; }
+function bldAt(wx,wy,team){ for(const b of g.blds){ if(b.team!==team)continue; if(wx>=b.tx-.4&&wx<=b.tx+b.d.w+.4&&wy>=b.ty-.4&&wy<=b.ty+b.d.h+.4)return b; } return null; }
+function enemyAt(wx,wy){ let best=null,bd=1e9; for(const u of g.units){ if(u.team===0||u.hp<=0||!visibleEnemy(u))continue; const d=Math.hypot(u.x-wx,u.y-wy); if(d<Math.max(.9,u.d.r+.6)&&d<bd){bd=d;best=u;} } if(best)return best; for(const b of g.blds){ if(b.team===0)continue; if(wx>=b.tx&&wx<=b.tx+b.d.w&&wy>=b.ty&&wy<=b.ty+b.d.h)return b; } return null; }
+function placeCheck(key,tx,ty){
+  const d=GW.B[key];
+  if(!GW.reqOk(g,0,key))return 'Needs '+(d.req||[]).map(r=>NAME[r]).join(', ');
+  if(g.cr[0]<d.cost)return 'Not enough credits';
+  if(!GW.canPlace(g,0,key,tx,ty))return 'Build next to your base, on clear ground';
+  return null;
+}
+
+// ---- input: tap, drag to pan, pinch to zoom, hover for placement ----
+const pts=new Map(); let down=null, pinch=null;
+const world=e=>R.toWorld(e.clientX,e.clientY);
+cv.addEventListener('pointerdown',e=>{ cv.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===1){ down={x:e.clientX,y:e.clientY,t:e.timeStamp,moved:false,box:null}; clearTimeout(down.lp);
+    const d0=down; d0.lp=setTimeout(()=>{ if(down===d0&&!d0.moved&&pts.size===1){ d0.box={x0:d0.x,y0:d0.y,x1:d0.x,y1:d0.y}; say('Drag to select units'); } },450); }
+  if(pts.size===2){ const [a,b]=[...pts.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y),ts:R.cam.ts}; down=null; } });
+cv.addEventListener('pointermove',e=>{
+  if(ui.place){ const [wx,wy]=world(e); ui.hover={x:wx,y:wy}; }
+  if(!pts.has(e.pointerId))return; const p=pts.get(e.pointerId); const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY;
+  if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>10)down.moved=true;
+  if(down&&down.box&&pts.size===1){ down.box.x1=e.clientX; down.box.y1=e.clientY; }
+  else if(pts.size===1&&down&&down.moved){ R.cam.cx-=dx/R.cam.ts; R.cam.cy-=dy/R.cam.ts; }
+  else if(pts.size===2&&pinch){ const [a,b]=[...pts.values()]; R.cam.ts=pinch.ts*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d; } });
+const up=e=>{
+  const d=down; clearTimeout(d&&d.lp);
+  if(d&&d.box&&pts.size===1){ boxSelect(d.box); pts.delete(e.pointerId); down=null; pinch=null; return; }
+  const wasTap=pts.size===1&&down&&!down.moved&&e.timeStamp-down.t<450; pts.delete(e.pointerId);
+  if(pts.size===0){ if(wasTap)tap(e.clientX,e.clientY); down=null; } if(pts.size<2)pinch=null; };
+function boxSelect(b){
+  const [ax,ay]=R.toWorld(Math.min(b.x0,b.x1),Math.min(b.y0,b.y1)), [bx,by]=R.toWorld(Math.max(b.x0,b.x1),Math.max(b.y0,b.y1));
+  ui.sel=g.units.filter(u=>u.team===0&&u.hp>0&&u.x>=ax&&u.x<=bx&&u.y>=ay&&u.y<=by); ui.selB=null; ui.showBuild=false;
+  say(ui.sel.length+' selected'); refreshPanel();
+}
+cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',e=>{ clearTimeout(down&&down.lp); pts.delete(e.pointerId); if(pts.size<2)pinch=null; down=null; });
+cv.addEventListener('wheel',e=>{ e.preventDefault(); R.cam.ts*=e.deltaY>0?.9:1.1; },{passive:false});
+
+function tap(sx,sy){
+  const [wx,wy]=R.toWorld(sx,sy);
+  const hadMenu=ui.showBuild; ui.showBuild=false;
+  if(ui.place){
+    const tx=Math.round(wx-ui.place.w/2), ty=Math.round(wy-ui.place.h/2);
+    const why=placeCheck(ui.place.key,tx,ty);
+    if(why){ say(why); return; }
+    GW.place(g,0,ui.place.key,tx,ty,false); say(NAME[ui.place.key]+' started'); ui.place=null; refreshPanel(); return;
+  }
+  const ou=ownUnitAt(wx,wy); if(ou){ ui.sel=[ou]; ui.selB=null; refreshPanel(); return; }
+  const ob=bldAt(wx,wy,0); if(ob){ ui.sel=[]; ui.selB=ob; refreshPanel(); return; }
+  if(hadMenu){ ui.selB=null; refreshPanel(); return; }
+  const en=enemyAt(wx,wy);
+  if(ui.sel.length){
+    if(en&&en.team!==0){ for(const u of ui.sel)if(alive(u))GW.orderAttack(u,en); ui.marks.push({x:en.x,y:en.y,t0:performance.now(),c:'#ff4d3a'}); }
+    else { const list=ui.sel.filter(alive); if(list.length){ GW.groupMove(g,list,wx,wy,true); ui.marks.push({x:wx,y:wy,t0:performance.now(),c:'#ffd24a'}); } }
+    return;
+  }
+  if(ui.selB&&ui.selB.team===0&&ui.selB.d.prod){ ui.selB.rally={x:wx,y:wy}; say('Rally point set'); return; }
+  ui.selB=null; refreshPanel();
+}
+
+// ---- bottom panel: build menu, or production for a selected building, or unit info ----
+function card(attrs,inner,cls=''){ return `<button class="card ${cls}" ${attrs}>${inner}</button>`; }
+let lastKey='';
+function refreshPanel(){
+  const key=JSON.stringify([ui.place?ui.place.key:'',ui.selB?ui.selB.id:0,ui.sel.map(u=>u.id)]);
+  if(key===lastKey && !ui.selB && !ui.sel.length) return; lastKey=key;
+  let html='';
+  if(ui.place){
+    ptitle.innerHTML=`<b>Place ${NAME[ui.place.key]}</b><span>tap the map · tap here to cancel</span>`;
+    html=card('data-cancel="1"','Cancel');
+    cards.innerHTML=html; pq.parentElement.style.display='none'; return;
+  }
+  if(ui.selB&&ui.selB.team===0&&ui.selB.d.prod&&!ui.showBuild){
+    const b=ui.selB; const prod=b.d.prod||[];
+    ptitle.innerHTML=`<b>${NAME[b.key]}</b><span>${b.done?'ready':'building '+Math.round(100*b.bp/b.bt)+'%'} · ${Math.round(b.hp)}/${b.mhp} HP</span>`;
+    html+=card('data-showbuild="1"','Build ▸<i>menu</i>');
+    for(const k of prod){ const d=GW.U[k]; const n=b.q.filter(q=>q.key===k).length; const lock=d.req&&!GW.has(g,0,d.req); html+=card(`data-unit="${k}"`,`${d.n}${n?`<span class="n">${n}</span>`:''}<i>${d.cost} cr${lock?' · needs lab':''}</i>`,lock?'off':''); }
+    pq.parentElement.style.display=''; const it=b.q[0]; pq.style.width=it?(100*it.p/GW.U[it.key].time)+'%':'0';
+    if(!b.done){ pq.parentElement.style.display='none'; }
+    cards.innerHTML=html; return;
+  }
+  if(ui.sel.length){
+    const n=ui.sel.filter(alive).length;
+    ptitle.innerHTML=`<b>${n} unit${n===1?'':'s'} selected</b><span>tap ground to attack-move · tap enemy to attack</span>`;
+    pq.parentElement.style.display='none'; cards.innerHTML=''; return;
+  }
+  ptitle.innerHTML=`<b>Build</b><span>tap a building, then tap the map</span>`; if(ui.selB&&ui.selB.team===0){ ptitle.innerHTML=`<b>Build</b><span>${NAME[ui.selB.key]} selected</span>`; }
+  pq.parentElement.style.display='none';
+  cards.innerHTML=GW.BUILD_ORDER.map(k=>{ const d=GW.B[k]; const ok=GW.reqOk(g,0,k); const aff=g.cr[0]>=d.cost; return card(`data-build="${k}"`,`${d.n}<i>${d.cost} cr${!ok?' · locked':''}</i>`,(!ok?'off':'')+(ok&&aff?'':' ')+(!aff&&ok?' off':'')); }).join('');
+}
+cards.addEventListener('click',e=>{
+  const c=e.target.closest('button'); if(!c)return;
+  if(c.dataset.cancel){ ui.place=null; refreshPanel(); return; }
+  if(c.dataset.showbuild){ ui.showBuild=true; refreshPanel(); return; }
+  if(c.dataset.build){ const k=c.dataset.build; const d=GW.B[k];
+    if(k==='hq'||GW.reqOk(g,0,k)){ if(g.cr[0]<d.cost){say('Not enough credits');return;} ui.place={key:k,w:d.w,h:d.h}; ui.hover=null; say('Tap the map to place'); refreshPanel(); }
+    else say('Requirements missing'); return; }
+  if(c.dataset.unit&&ui.selB){ const k=c.dataset.unit;
+    if(e.target.classList.contains('n')){ const idx=ui.selB.q.map(q=>q.key).lastIndexOf(k); if(idx>=0){ GW.cancelQueue(g,0,ui.selB,idx); say(GW.U[k].n+' cancelled, refunded'); } refreshPanel(); return; }
+    if(GW.queueUnit(g,0,ui.selB,k))say(GW.U[k].n+' queued'); else say('Cannot queue '+GW.U[k].n); refreshPanel(); }
+});
+
+// ---- main loop: fixed-step simulation, draw every frame ----
+let acc=0, prev=performance.now(), lastPanel=0;
+function frame(now){
+  const dt=Math.min(.1,(now-prev)/1000); prev=now; acc+=dt; let n=0;
+  while(acc>=1/30&&n<4){ GW.step(g,1/30); acc-=1/30; n++; }
+  if(acc>1/30)acc=0; g.msgs.length=0;
+  ui.sel=ui.sel.filter(alive);
+  if(ui.selB&&(ui.selB.hp<=0||g.blds.indexOf(ui.selB)<0)){ ui.selB=null; refreshPanel(); }
+  if(ui.place&&ui.hover){ ui.placeOk=!placeCheck(ui.place.key,Math.round(ui.hover.x-ui.place.w/2),Math.round(ui.hover.y-ui.place.h/2)); }
+  ui.marks=ui.marks.filter(m=>now-m.t0<900);
+  R.draw(g,now,ui);
+  if(down&&down.box){ const c=R.x; c.setTransform(R.dpr,0,0,R.dpr,0,0); c.strokeStyle='#7dd3fc'; c.fillStyle='rgba(125,211,252,.15)'; c.lineWidth=2; const b=down.box; c.fillRect(Math.min(b.x0,b.x1),Math.min(b.y0,b.y1),Math.abs(b.x1-b.x0),Math.abs(b.y1-b.y0)); c.strokeRect(Math.min(b.x0,b.x1),Math.min(b.y0,b.y1),Math.abs(b.x1-b.x0),Math.abs(b.y1-b.y0)); }
+  if(now-lastPanel>250){ lastPanel=now; refreshPanel(); if(ui.selB&&ui.selB.team===0){ const it=ui.selB.q[0]; pq.style.width=it?(100*it.p/GW.U[it.key].time)+'%':'0'; } }
+  if(msgT&&now-msgT>1800){ msgEl.style.opacity=0; msgT=0; }
+  const counts=[0,1,2,3,4].map(t=>g.blds.filter(b=>b.team===t).length);
+  hud.innerHTML=`<span>t ${g.t|0}s</span><span>credits ${g.cr[0]|0}</span>`+counts.map((c,t)=>`<span style="border-left:4px solid ${TEAMC[t]}">${TEAMS[t]} ${c}</span>`).join('');
+  requestAnimationFrame(frame);
+}
+refreshPanel();
+requestAnimationFrame(frame);
+window.__g=g; window.__R=R; window.__ui=ui;
+</script></body></html>

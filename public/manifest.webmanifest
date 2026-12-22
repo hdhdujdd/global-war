@@ -1,1 +1,16 @@
-{"name":"Global War 3D","short_name":"Global War","start_url":".","display":"fullscreen","orientation":"landscape","background_color":"#05080b","theme_color":"#0b1218","icons":[{"src":"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b1218'/><text y='.85em' font-size='80' x='8'>🪖</text></svg>","sizes":"512x512","type":"image/svg+xml"}]}
+{
+  "name": "Global War 3D",
+  "short_name": "Global War",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#05080b",
+  "theme_color": "#0b1218",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230b1218'/><text y='.85em' font-size='80' x='8'>\ud83e\ude96</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
